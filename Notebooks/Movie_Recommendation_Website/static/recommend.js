@@ -12,7 +12,7 @@ $(function() {
   source.addEventListener('input', inputHandler);
 
   $('.movie-button').on('click',function(){
-    var my_api_key = 'eba1feb73d94c9d6c0b134aec310d3ea';
+    var my_api_key = '';
     var title = $('.movie').val();
     if (title=="") {
       $('.results').css('display','none');
@@ -26,13 +26,17 @@ $(function() {
 
 // will be invoked when clicking on the recommended movies
 function recommendcard(e){
-  var my_api_key = 'eba1feb73d94c9d6c0b134aec310d3ea';
+  var my_api_key = '';
   var title = e.getAttribute('title'); 
   load_details(my_api_key,title);
 }
 
 // get the basic details of the movie from the API (based on the name of the movie)
 function load_details(my_api_key,title){
+  if (!my_api_key) {
+    alert("This historical provider integration is disabled. A server-side proxy is required before deployment.");
+    return;
+  }
   $.ajax({
     type: 'GET',
     url:'https://api.themoviedb.org/3/search/movie?api_key='+my_api_key+'&query='+title,
